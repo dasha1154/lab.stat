@@ -24,7 +24,10 @@ def _(lab, mo):
     seed = mo.ui.number(start=0, stop=99999, step=1, value=42, label="Зерно")
     bins = mo.ui.slider(start=10, stop=80, step=5, value=35, show_value=True, label="Интервалы")
     mo.vstack([
-        mo.md("# Как хорошо генератор воспроизводит наблюдения?"),
+        mo.Html("""<header style="padding:26px 30px;background:#103744;color:#f4faf5;border-radius:16px;border-bottom:5px solid #70c4b8">
+        <div style="font:600 12px system-ui;letter-spacing:2px;color:#a3e4d7">КТвД &nbsp; / &nbsp; ЛАБОРАТОРНАЯ 01</div>
+        <div style="font:600 clamp(24px,4vw,36px)/1.2 system-ui;margin:13px 0 7px">Вода и воздух</div>
+        <div style="font:16px/1.5 system-ui;color:#d8eee8">Как точно генератор воспроизводит наблюдения?</div></header>"""),
         mo.md("Выберите концентрацию в воздухе (CO, NO₂) или показатель воды (pH, NO₃⁻). "
               "Смените метод при одинаковом размере выборки и зерне. Сравните медиану и правый хвост."),
         mo.hstack([variable, method], justify="start", wrap=True),
@@ -51,8 +54,14 @@ def _(bins, generated, key, lab, mo, model, np, pd, real, stats):
     _table.index.name = "Метрика"
     _figure = lab.comparison(real, generated, key, int(bins.value))
     mo.vstack([
-        mo.md(f"## {lab.LABELS[key]} · {model}"),
-        mo.md(f"**Среднее отличается на {_gap:+.2f} %** · Максимальный разрыв эмпирических функций распределения **D = {_d:.3f}**."),
+        mo.md(f"## {lab.LABELS[key]}"),
+        mo.md(f"**{model}**"),
+        mo.hstack([
+            mo.stat(label="Наблюдения", value=f"{len(real):,}".replace(",", " ")),
+            mo.stat(label="Генератор", value=f"{len(generated):,}".replace(",", " ")),
+            mo.stat(label="Разница средних", value=f"{_gap:+.2f} %"),
+            mo.stat(label="Расстояние D", value=f"{_d:.3f}"),
+        ], widths="equal", wrap=True),
         _figure,
         mo.ui.table(_table.round(3).reset_index(), selection=None, pagination=False),
         mo.md("Чем ближе точки к диагонали, тем ближе соответствующие квантили. "

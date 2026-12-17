@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 LABELS = {"CO": "CO, мг/м³", "NO2": "NO₂, мкг/м³", "pH": "pH, ед. pH", "NO3": "NO₃⁻, мг/л"}
 METHODS = {"Эмпирические квантили": "empirical", "Метод Марсальи": "polar",
            "Метод Бокса — Мюллера": "box_muller", "Обратная функция Φ": "inv_cdf"}
-BLUE, ORANGE = "#165475", "#C64F27"
+BLUE, ORANGE = "#146E71", "#C4552E"
 
 
 def load_air():
@@ -75,9 +75,9 @@ def summary(x):
 
 def style():
     return {"axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
-            "axes.axisbelow": True, "grid.alpha": .18, "font.size": 10,
+            "axes.axisbelow": True, "grid.color": "#DCE7E5", "grid.alpha": .85, "axes.edgecolor": "#B9CFCE", "font.size": 10,
             "axes.titleweight": "bold", "axes.titlepad": 11, "axes.labelpad": 6,
-            "figure.dpi": 105, "figure.facecolor": "white", "text.color": "#173348"}
+            "figure.dpi": 105, "figure.facecolor": "white", "text.color": "#103744"}
 
 
 def comparison(x, y, key, bins=32):
@@ -95,6 +95,6 @@ def comparison(x, y, key, bins=32):
         ax[1].plot(endpoints, endpoints, "--", color=ORANGE, label="Совпадение")
         ax[1].scatter(xs, ys, color=BLUE, s=14)
         ax[1].set(xlabel="Наблюдения · "+label, ylabel="Генератор · "+label,
-                  xlim=None, title="Квантили от 1 до 99 %")
+                  title="Квантили от 1 до 99 %")
         ax[1].legend(frameon=False)
         return fig
